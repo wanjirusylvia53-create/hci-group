@@ -1,13 +1,15 @@
-import Header from "../components/Header";
-import Hero from "@/components/Hero";
-export default function Home() {
+import Header from "@/components/Header";
+
+import Appointments from "@/components/Appointment";
+export default function HomePage() {
   return (
     <div className=" bg-zinc-50 font-sans dark:bg-black">
-      <Header />
+   
+    <Header/>
       <main className="px-4 md:px-6 ">
-        {/* Hero Section : codde-clean */}
-        <Hero />
+<Appointments />
       </main>
+      
     </div>
   );
 }

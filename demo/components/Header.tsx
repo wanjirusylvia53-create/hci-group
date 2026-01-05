@@ -1,49 +1,50 @@
+"use client";
+import Contact from "@/components/Contact";
 import Link from "next/link";
-import { Stethoscope, Menu } from "lucide-react";
-function Header() {
-  return (
-    <nav className="flex justify-between px-4 md:px-6 lg:px-8 bg-zinc-50 dark:bg-zinc-800 items-center py-3 h-24 transition-all">
-      <div className="text-green-800 items-center text-2xl text-bold uppercase flex gap-2">
-        <Stethoscope className="text-2xl" />
-        <p>
-          Dak<span className="text-red-300">tari</span>
-        </p>
-      </div>
+import { Menu,X } from "lucide-react";
+import {SignInButton,SignUpButton,UserButton,SignedIn,SignedOut} from "@clerk/nextjs";
+import Image from "next/image";
+import { useState } from "react";
+export default function Header(){
+    const[openMenu,setOpenMenu]=useState(false);
+    return (
+        <header className="relative bg-purple-50">
+            <Contact/>
+            <div className="flex pt-12 items-center-safe animate-[from{translate:-150%}to{translate:100%}] text-[clamp(12px,1.5vw,24px)]  justify-between capitalize px-4 md:px-6 lg:px-6">
 
-      <div className="hidden md:flex gap-6 p-4 text-zinc-600 dark:text-zinc-200">
-        <div>
-          <Link href="#">Home</Link>
-        </div>
-        <div>
-          <Link href="#">About</Link>
-        </div>
-        <div>
-          {" "}
-          <Link href="#">Doctors</Link>
-        </div>
-        <div>
-          {" "}
-          <Link href="#">Services</Link>
-        </div>
-        <div>
-          {" "}
-          <Link href="#">Blog</Link>
-        </div>
-        <div>
-          {" "}
-          <Link href="#">Contact</Link>
-        </div>
-      </div>
-      <div>
-        <button className="bg-green-600 px-8 py-2 rounded-2xl hidden md:block">
-          Login
-        </button>
-      </div>
-      <button className="md:hidden">
-        <Menu />
-      </button>
-    </nav>
-  );
+                <Link href="/" className="p-1">
+                <Image className="h-20 w-20   rounded-full" src="/logo.jpg" height={70} width={100} alt="Hospital Logo" />
+                </Link>
+            
+            <nav className="hidden md:block">
+                <Link className="m-r-2 px-4 py-2 hover:bg-purple-500 hover:text-white rounded-3xl" href="/">home</Link>
+                <Link className="m-r-2 px-4 py-2 hover:bg-purple-500 hover:text-white rounded-3xl" href="/services">services</Link>
+                <Link className="m-r-2 px-4 py-2 hover:bg-purple-500 hover:text-white rounded-3xl" href="/about">about</Link>
+                <Link className="m-r-2 px-4 py-2 hover:bg-purple-500 hover:text-white rounded-3xl" href="/doctors">doctors</Link>
+                <Link className="m-r-2 px-4 py-2 hover:bg-purple-500 hover:text-white rounded-3xl" href="/facilities">facilities</Link>
+                <Link className="m-r-2 px-4 py-2 hover:bg-purple-500 hover:text-white rounded-3xl" href="/blog">blog</Link>
+            </nav>
+            <div className="flex gap-12">
+
+            <SignedOut>
+                <SignInButton>
+                    <button className="border border-purple-500 px-4 py-2 hover:bg-purple-600 hover:text-white rounded-2xl">
+                        login
+                    </button>
+                </SignInButton>
+                <SignUpButton>
+                    <button className="px-3 py-2 rounded-2xl bg-purple-500 hover:bg-purple-600 hover:text-gray-100 text-white">sign up</button>
+                </SignUpButton>
+            </SignedOut>
+            <SignedIn>
+                <UserButton />
+
+            </SignedIn>
+            <button className="md:hidden bg-white rounded-full px-1.5 py-1 flex items-center-safe transition-all duration-500" onClick={()=>(setOpenMenu(!openMenu))}>
+                {openMenu?<X/>:<Menu/>}
+            </button>
+            </div>
+            </div>
+        </header>
+    )
 }
-
-export default Header;
